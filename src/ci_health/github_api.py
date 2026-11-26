@@ -86,5 +86,5 @@ if __name__ == "__main__":
     setup_logging()
     token = os.environ["GITHUB_CI_HEALTH_TOKEN"]
     repo = "duckdb/dbt-duckdb"
-    runs = fetch_pipeline_runs("duckdb/dbt-duckdb", token)
+    runs = fetch_pipeline_runs(repo, token)
     print(f"done: {len(runs)} runs")
