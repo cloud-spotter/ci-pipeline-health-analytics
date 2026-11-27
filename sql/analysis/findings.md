@@ -1,0 +1,1 @@
+_Data coverage_: GitHub's run history is a rolling window; runs from late Dec 2025 to early Jan 2026 present in the 25 Nov fetch had aged out by 26 Nov. Staging keeps the newest copy of every run seen across all fetches (1,181 runs), so the dataset extends slightly beyond any single fetch.
