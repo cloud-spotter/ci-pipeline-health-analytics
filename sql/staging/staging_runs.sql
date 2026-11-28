@@ -11,6 +11,7 @@ SELECT
     r.status,
     r.conclusion,
     r.run_attempt,
+    r.html_url                      AS url,
     CAST(r.created_at AS TIMESTAMP) AS created_at,
     CAST(r.run_started_at AS TIMESTAMP) AS started_at,
     CAST(r.updated_at AS TIMESTAMP)     AS updated_at,
