@@ -11,7 +11,13 @@ SELECT
     r.status,
     r.conclusion,
     r.run_attempt,
-    CAST(r.created_at AS TIMESTAMP) AS created_at
+    CAST(r.created_at AS TIMESTAMP) AS created_at,
+    CAST(r.run_started_at AS TIMESTAMP) AS started_at,
+    CAST(r.updated_at AS TIMESTAMP)     AS updated_at,
+    -- date_diff('second', start, end) returns the difference between the two times as a whole number of seconds
+    date_diff('second',
+            CAST(r.run_started_at AS TIMESTAMP),
+            CAST(r.updated_at AS TIMESTAMP))      AS duration_s
 FROM (
     SELECT unnest(workflow_runs) AS r, filename
     FROM read_json_auto('data/raw/*/*/page_*.json', filename = true)
