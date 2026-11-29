@@ -1,6 +1,6 @@
 # CI pipeline health analytics
 
-I work on CI/CD platforms day to day, mostly keeping pipelines running for other engineers. I wanted to look at pipelines from the other side: as data. This is a small personal project that pulls GitHub Actions run history for a public repository, loads it into DuckDB and asks some simple questions about how healthy the pipelines are.
+I work on CI/CD platforms daily. I wanted to look at pipelines as data, to derive insights from. This is a small personal project that pulls GitHub Actions run history for a public repository, loads it into DuckDB and asks some simple questions about how healthy the pipelines are.
 
 So far I've used it on [duckdb/dbt-duckdb](https://github.com/duckdb/dbt-duckdb), which has a busy CI setup and about 1,200 runs of history.
 
