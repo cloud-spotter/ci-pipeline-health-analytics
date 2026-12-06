@@ -1,0 +1,7 @@
+ci_health_dbt:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: ../data/ci.duckdb
+      threads: 4

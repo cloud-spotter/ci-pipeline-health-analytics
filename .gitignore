@@ -21,3 +21,6 @@ scratch_requests.py
 
 # CSV outputs for Tableau
 output/*.csv
+
+# logs
+logs/
