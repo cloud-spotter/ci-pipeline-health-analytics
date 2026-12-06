@@ -9,8 +9,8 @@ SELECT
     workflow,
     count(*)                                         AS runs,
     count(*) FILTER (WHERE conclusion = 'failure')   AS failures,
-    round(100.0 * count(*) FILTER (WHERE conclusion = 'failure') / count(*), 1) AS failure_pct
+    round(100.0 * count(*) FILTER (WHERE conclusion = 'failure') / count(*), 1) AS failure_percentage
 FROM runs
 WHERE status = 'completed'
 GROUP BY repo, workflow
-ORDER BY repo, failure_pct DESC;
+ORDER BY repo, failure_percentage DESC;
