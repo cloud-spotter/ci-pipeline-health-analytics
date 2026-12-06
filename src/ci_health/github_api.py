@@ -71,8 +71,8 @@ def fetch_pipeline_runs(repo: str, token: str) -> list[dict]:
                         len(fetched_runs), expected_total_runs)
 
     # Duplicates check
-    duplicate_count = len(fetched_runs) - len(unique_ids)
     unique_ids = {run["id"] for run in fetched_runs}
+    duplicate_count = len(fetched_runs) - len(unique_ids)
     if len(unique_ids) == len(fetched_runs):
         logger.info("duplicates check OK: no duplicate run ids")
     else:
