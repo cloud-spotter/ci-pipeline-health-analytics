@@ -25,16 +25,31 @@ More detail, including caveats, in [analysis/findings.md](analysis/findings.md).
 
 ## Running it
 
-You'll need [uv](https://docs.astral.sh/uv/), the [DuckDB CLI](https://duckdb.org/) and a GitHub personal access token (read-only access to public repositories is enough).
+You'll need [uv](https://docs.astral.sh/uv/) and a GitHub personal access token
+(read-only access to public repositories is enough). dbt and DuckDB are installed
+as project dependencies by uv. The [DuckDB CLI](https://duckdb.org/) is optional,
+for exploring the results.
 
+1. **Fetch new data**:
 ```bash
-export GITHUB_CI_HEALTH_TOKEN=github_pat_...
+export GITHUB_CI_HEALTH_TOKEN=<github_PAT>     # set personal access token
 uv run python src/ci_health/github_api.py      # fetch runs into data/raw/
 
-duckdb data/ci.duckdb
-.read sql/staging/staging_runs.sql              # build the runs table
-.read sql/analysis/failure_rate_by_workflow.sql
+**Build the models and run the data tests**, from inside `ci_health_dbt/`:
+cd ci_health_dbt
+export DBT_PROFILES_DIR=.
+uv run dbt build                       # build stg_runs and analysis tables, run data tests
 ```
+This rebuilds `stg_runs` from the raw files and then the analysis tables in `models/marts/`, and runs the data tests.
+
+Results are written to `data/ci.duckdb`. To look at one:
+
+```bash
+duckdb data/ci.duckdb # run from repo root
+SELECT * FROM failure_rate_by_workflow;
+```
+
+ GitHub only keeps recent run history, so fetch regularly to avoid gaps.
 
 ## Things I've learnt so far
 
