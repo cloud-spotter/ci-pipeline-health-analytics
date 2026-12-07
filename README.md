@@ -19,7 +19,7 @@ More detail, including caveats, in [analysis/findings.md](analysis/findings.md).
 ## How it works
 
 1. **Fetch** (Python): calls the GitHub REST API for workflow runs, follows pagination, and saves every page unchanged as JSON under `data/raw/<repo>/<timestamp>/`. Each fetch checks it got the number of runs GitHub says exist and that there are no duplicate run IDs.
-2. **Stage** (SQL, DuckDB): `sql/staging/staging_runs.sql` reads every saved fetch with a glob pattern, flattens the nested run records into a `runs` table and keeps the newest copy of each run.
+2. **Stage** (SQL, DuckDB): `sql/staging/staging_runs.sql` gets the raw API data into a clean, standard shape ready for analysis, with one row per workflow run. It reads every saved fetch with a glob pattern, flattens the nested run records into a `runs` table and keeps the newest copy of each run across all fetches, since the same run appears in every overlapping fetch and its status can change between them. It also converts timestamps and adds a few derived fields (repo, fetch time, duration). No metrics are calculated here (that happens in the analysis queries).
 3. **Analyse** (SQL): small queries in `sql/analysis/` for failure rates, rerun rates and weekly nightly failures.
 4. **Visualise** (Tableau Public): results exported to CSV and charted.
 
