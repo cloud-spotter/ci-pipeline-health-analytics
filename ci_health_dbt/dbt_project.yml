@@ -34,6 +34,6 @@ clean-targets:         # directories to be removed by `dbt clean`
 models:
   ci_health_dbt:
     staging:
-      +materialized: view    # light, always reflects the latest raw data
+      +materialized: table   # stored, so it can be queried from anywhere (a view would re-read the raw files via a relative path)
     marts:
       +materialized: table   # analysis results, stored for charts and exports

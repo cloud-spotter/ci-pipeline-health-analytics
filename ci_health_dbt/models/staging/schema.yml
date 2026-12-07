@@ -1,0 +1,18 @@
+version: 2
+models:
+  - name: stg_runs
+    description: One row per GitHub Actions run, newest copy across all fetches.
+    columns:
+      - name: run_id
+        data_tests: [unique, not_null]
+      - name: conclusion
+        data_tests:
+          # GitHub only sets a conclusion once a run has finished, so runs still
+          # in progress have a null conclusion. Every completed run must have one.
+          - not_null:
+              config:
+                where: "status = 'completed'"
+          # accepted_values ignores nulls, so it only checks non-null values are known ones.
+          - accepted_values:
+              arguments:
+                values: ['success', 'failure', 'cancelled', 'skipped', 'timed_out', 'action_required', 'neutral', 'stale']
