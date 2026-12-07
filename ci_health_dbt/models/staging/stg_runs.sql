@@ -1,9 +1,10 @@
--- sql/staging/staging_runs.sql
--- run via duckdb CLI with `.read sql/staging/staging_runs.sql`
-CREATE OR REPLACE TABLE runs AS
+-- dbt staging model: one row per GitHub Actions run (newest copy across all fetches).
+
+-- This file was sql/staging/staging_runs.sql but has moved into the dbt project & the line below isn't needed (dbt creates the view/table itself):
+-- CREATE OR REPLACE TABLE runs AS 
 SELECT
-    split_part(filename, '/', 3)    AS repo,
-    split_part(filename, '/', 4)    AS fetched_at,
+    string_split(filename, '/')[-3]  AS repo,
+    string_split(filename, '/')[-2]  AS fetched_at,
     r.id                            AS run_id,
     r.path                          AS workflow,
     r.event,
@@ -21,9 +22,10 @@ SELECT
             CAST(r.updated_at AS TIMESTAMP))      AS duration_s
 FROM (
     SELECT unnest(workflow_runs) AS r, filename
-    FROM read_json_auto('data/raw/*/*/page_*.json', filename = true)
+    FROM read_json_auto('../data/raw/*/*/page_*.json', filename = true)
 )
 -- PARTITION BY r.id: put all copies of the same run together. The same run appears once per fetch
 -- ORDER BY filename DESC: within each group, sort newest first (works because the folder names start with the date & time)
 -- row_number() ... = 1: number them 1, 2, 3... and keep only number 1 (the newest copy)
-QUALIFY row_number() OVER (PARTITION BY r.id ORDER BY filename DESC) = 1;
+QUALIFY row_number() OVER (PARTITION BY r.id ORDER BY filename DESC) = 1 
+-- removed trailing ; after 1 above when moving this to dbt (which wraps the whole query in its own SQL & ; would break it) 
