@@ -34,11 +34,12 @@ for exploring the results.
 ```bash
 export GITHUB_CI_HEALTH_TOKEN=<github_PAT>     # set personal access token
 uv run python src/ci_health/github_api.py      # fetch runs into data/raw/
-
-**Build the models and run the data tests**, from inside `ci_health_dbt/`:
+```
+2. **Build the models and run the data tests**, from inside `ci_health_dbt/`:
+```bash
 cd ci_health_dbt
 export DBT_PROFILES_DIR=.
-uv run dbt build                       # build stg_runs and analysis tables, run data tests
+uv run dbt build
 ```
 This rebuilds `stg_runs` from the raw files and then the analysis tables in `models/marts/`, and runs the data tests.
 

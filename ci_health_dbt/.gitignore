@@ -3,6 +3,7 @@ target/
 dbt_packages/
 logs/
 .env
+.user.yml
 
 # Database files
 *.duckdb
